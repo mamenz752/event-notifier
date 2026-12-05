@@ -1,0 +1,24 @@
+# Cloudflare / Wrangler
+.wrangler/
+node_modules/
+**/build/
+**/dist/
+*.wasm
+
+# Secrets / Local Env
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# Go
+go.work
+go.work.sum
+*.exe
+*.test
+coverage.out
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

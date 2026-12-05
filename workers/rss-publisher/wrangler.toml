@@ -1,0 +1,14 @@
+name = "event-notifier-rss-publisher"
+main = "./build/worker.mjs"
+compatibility_date = "2026-11-01"
+
+[build]
+command = "go run github.com/syumai/workers/cmd/workers-assets-gen -mode=go && GOOS=js GOARCH=wasm go build -o ./build/app.wasm ."
+
+[[queues.consumers]]
+queue = "rss-queue"
+
+# RSS XMLを保存するR2バケット
+[[r2_buckets]]
+binding = "RSS_BUCKET"
+bucket_name = "rss-feeds"

@@ -1,0 +1,22 @@
+name = "event-notifier-router"
+main = "./build/worker.mjs"
+compatibility_date = "2026-11-01"
+
+[build]
+# syumai/workers のジェネレータと Go の Wasm ビルドを実行
+command = "go run github.com/syumai/workers/cmd/workers-assets-gen -mode=go && GOOS=js GOARCH=wasm go build -o ./build/app.wasm ."
+
+# 総合Queueからメッセージを受け取る設定（Consumer）
+[[queues.consumers]]
+queue = "main-queue"
+max_batch_size = 10
+max_batch_timeout = 5
+
+# 振り分け先の各Queueへ送信する設定（Producer）
+[[queues.producers]]
+queue = "rss-queue"
+binding = "RSS_QUEUE"
+
+[[queues.producers]]
+queue = "discord-queue"
+binding = "DISCORD_QUEUE"

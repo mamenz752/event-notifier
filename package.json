@@ -1,0 +1,17 @@
+{
+  "name": "event-notifier",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "wrangler dev -c workers/router/wrangler.toml -c workers/rss-publisher/wrangler.toml -c workers/discord-notifier/wrangler.toml"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "wrangler": "^4.169.0"
+  }
+}
