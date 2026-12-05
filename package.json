@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "wrangler dev -c workers/router/wrangler.toml -c workers/rss-publisher/wrangler.toml -c workers/discord-notifier/wrangler.toml"
+    "dev": "wrangler dev -c tools/dev-producer/wrangler.toml -c workers/router/wrangler.toml -c workers/rss-publisher/wrangler.toml -c workers/discord-notifier/wrangler.toml --persist-to .wrangler/state"
   },
   "keywords": [],
   "author": "",

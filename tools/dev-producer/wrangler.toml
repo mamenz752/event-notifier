@@ -1,0 +1,24 @@
+# 開発専用の producer。ローカル検証で main-queue 等へテストイベントを投入する。
+# 本番環境へデプロイしてはいけない（AGENTS.md 参照）。
+name = "event-notifier-dev-producer"
+main = "./build/worker.mjs"
+compatibility_date = "2026-11-01"
+
+[build]
+# cwd は wrangler 起動ディレクトリ（リポジトリルート）基準の相対パス。
+# 必ずリポジトリルートから wrangler を実行すること。
+cwd = "tools/dev-producer"
+command = "go run github.com/syumai/workers-go/cmd/workers-assets-gen -mode=go && GOOS=js GOARCH=wasm go build -o ./build/app.wasm ."
+
+# 投入先キュー
+[[queues.producers]]
+queue = "main-queue"
+binding = "MAIN_QUEUE"
+
+[[queues.producers]]
+queue = "rss-queue"
+binding = "RSS_QUEUE"
+
+[[queues.producers]]
+queue = "discord-queue"
+binding = "DISCORD_QUEUE"

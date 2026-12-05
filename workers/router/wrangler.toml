@@ -3,8 +3,11 @@ main = "./build/worker.mjs"
 compatibility_date = "2026-11-01"
 
 [build]
-# syumai/workers のジェネレータと Go の Wasm ビルドを実行
-command = "go run github.com/syumai/workers/cmd/workers-assets-gen -mode=go && GOOS=js GOARCH=wasm go build -o ./build/app.wasm ."
+# syumai/workers-go のジェネレータと Go の Wasm ビルドを実行
+# cwd は wrangler 起動ディレクトリ（リポジトリルート）基準の相対パス。
+# 必ずリポジトリルートから wrangler を実行すること。
+cwd = "workers/router"
+command = "go run github.com/syumai/workers-go/cmd/workers-assets-gen -mode=go && GOOS=js GOARCH=wasm go build -o ./build/app.wasm ."
 
 # 総合Queueからメッセージを受け取る設定（Consumer）
 [[queues.consumers]]
@@ -20,3 +23,8 @@ binding = "RSS_QUEUE"
 [[queues.producers]]
 queue = "discord-queue"
 binding = "DISCORD_QUEUE"
+
+# 処理できなかったメッセージを保存するR2バケット
+[[r2_buckets]]
+binding = "LOGS_BUCKET"
+bucket_name = "event-logs"
